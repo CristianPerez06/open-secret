@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { Bricolage_Grotesque } from "next/font/google"
+import Link from "next/link"
 import type { ReactNode } from "react"
 import "./globals.css"
 
@@ -13,7 +14,14 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={font.className}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <footer className="footer">
+          Powered by <a href="https://semaphore.pse.dev" target="_blank" rel="noreferrer">Semaphore</a>
+          <span aria-hidden="true"> · </span>
+          <Link href="/privacy">Privacy</Link>
+        </footer>
+      </body>
     </html>
   )
 }

@@ -125,3 +125,6 @@ button.link:active { transform: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .burst { display: none; }
 }
+
+.footer { text-align: center; font-size: 0.875rem; color: var(--muted); padding: 0 16px 32px; }
+.footer a { color: var(--muted); }
