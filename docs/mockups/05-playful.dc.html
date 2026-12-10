@@ -1,0 +1,337 @@
+<!doctype html>
+<!-- Reference mock-up B for openspec change 05-friendly-interface. Read for values; it is not app code.
+     It needs the design canvas runtime (support.js) to run. Live, clickable version:
+     https://claude.ai/artifact/4p8Hj2oGb4GGRSQVZRZGeN (Playful phone; press Play).
+     Differs from the agreed spec in one place: the mock-up shows "+1" on the option; the spec puts it on the total only. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OpenSecret · Daily vibe check (playful)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#111}a:hover{color:#444}
+.chip{transition:transform .18s cubic-bezier(.3,1.6,.5,1),box-shadow .18s ease,background .2s ease}
+.chip:hover:not(:disabled){transform:translate(-2px,-3px) rotate(-2deg)}
+.press{transition:transform .12s ease,box-shadow .12s ease}.press:active:not(:disabled){transform:translate(3px,3px);box-shadow:0 0 0 #111!important}
+.bigface path{transition:d .35s cubic-bezier(.3,1.5,.5,1)}.bigface circle{transition:fill .35s ease}
+.boingA{animation:boingA .55s cubic-bezier(.3,1.6,.5,1)}.boingB{animation:boingB .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes boingA{0%{transform:scale(.8) rotate(-8deg)}100%{transform:none}}@keyframes boingB{0%{transform:scale(.8) rotate(8deg)}100%{transform:none}}
+.wiggle{animation:wiggle 1s ease-in-out infinite}@keyframes wiggle{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg) scale(1.04)}}
+.fly{animation:fly .9s cubic-bezier(.1,.7,.3,1) forwards}@keyframes fly{0%{transform:translateY(0) scale(.4);opacity:1}80%{opacity:1}100%{transform:translateY(-120px) scale(1) rotate(200deg);opacity:0}}
+.drift{animation:drift 2.4s ease-in-out infinite}@keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.fill{transition:width .9s cubic-bezier(.3,1.45,.5,1)}
+.pop{animation:popIn .45s cubic-bezier(.3,1.6,.5,1) both}@keyframes popIn{0%{transform:scale(.6) rotate(-6deg);opacity:0}100%{transform:none;opacity:1}}
+.dotb{animation:dotb 1.2s ease-in-out infinite}@keyframes dotb{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.plusA{animation:plusA 1s ease forwards}.plusB{animation:plusB 1s ease forwards}
+@keyframes plusA{0%{opacity:0;transform:translateY(4px) scale(.6)}25%{opacity:1;transform:translateY(-6px) scale(1.1)}100%{opacity:0;transform:translateY(-18px)}}@keyframes plusB{0%{opacity:0;transform:translateY(4px) scale(.6)}25%{opacity:1;transform:translateY(-6px) scale(1.1)}100%{opacity:0;transform:translateY(-18px)}}
+.dots span{display:inline-block;animation:dotb .9s ease-in-out infinite}.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+.root{transition:background .5s ease}
+.still *,.still *::before{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="root {{rootCls}}" style="width: 390px; min-height: 1360px; box-sizing: border-box; background: {{bg}}; color: #111111; font-family: 'Bricolage Grotesque', system-ui, sans-serif; padding: 18px 16px 28px; display: flex; flex-direction: column; gap: 16px">
+
+  <div style="display: flex; justify-content: space-between; align-items: center">
+    <div style="display: flex; align-items: center; gap: 8px">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" fill="#FFD84D"></circle>
+        <path d="M7.5 9.5 Q9 8.6 10.5 9.5M13.5 9.5 Q15 8.6 16.5 9.5"></path>
+        <path d="M9 15.5 Q12 16.6 15 15.5"></path>
+        <path d="M12 12.5 V18.5" stroke-width="2.4"></path>
+      </svg>
+      <span style="font-weight: 800; font-size: 22px; letter-spacing: -0.02em">OpenSecret</span>
+    </div>
+    <span style="font-size: 12px; font-weight: 800; background: #111111; color: #FFFFFF; border-radius: 999px; padding: 6px 12px; transform: rotate(4deg)">100% anonymous</span>
+  </div>
+
+  <div style="display: flex; gap: 8px; flex-wrap: wrap">
+    <span style="font-size: 13px; font-weight: 700; background: #FFFFFF; border: 2.5px solid #111; border-radius: 999px; padding: 5px 12px">acme.com · 12 teammates</span>
+    <span style="font-size: 13px; font-weight: 700; background: #FFFFFF; border: 2.5px solid #111; border-radius: 999px; padding: 5px 12px">{{total}} checked in today</span>
+  </div>
+
+  <div role="tablist" aria-label="Poll kinds" style="display: flex; gap: 10px">
+    <sc-for list="{{tabs}}" as="t" hint-placeholder-count="2">
+      <button role="tab" class="press" aria-selected="{{t.selected}}" onClick="{{t.pick}}" style="{{t.style}}">
+        {{t.label}}
+        <sc-if value="{{t.dot}}" hint-placeholder-val="{{true}}">
+          <span class="dotb" aria-label="Not voted yet" style="width: 10px; height: 10px; border-radius: 50%; background: #FF4D8D; border: 2px solid #111; display: inline-block"></span>
+        </sc-if>
+      </button>
+    </sc-for>
+  </div>
+
+  <sc-if value="{{onMood}}" hint-placeholder-val="{{true}}">
+  <div style="background: #FFFFFF; border: 3px solid #111; border-radius: 24px; box-shadow: 6px 6px 0 #111; padding: 20px 16px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <span style="font-size: 13px; font-weight: 700; color: #4A4A4A">Daily vibe check · Thu 10 Dec</span>
+      <h1 style="margin: 0; font-weight: 800; font-size: 34px; line-height: 1.02; letter-spacing: -0.03em">So… how's today going?</h1>
+    </div>
+
+    <div style="position: relative; height: 190px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px">
+      <div class="{{faceCls}}" style="width: 140px; height: 140px">
+        <svg class="bigface" width="140" height="140" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10.6" fill="{{face.fill}}"></circle>
+          <path d="{{face.eyes}}" stroke-width="1.4"></path>
+          <path d="{{face.mouth}}" stroke-width="1.4"></path>
+        </svg>
+      </div>
+      <span style="font-weight: 800; font-size: 26px; letter-spacing: -0.02em">{{face.word}}</span>
+      <sc-if value="{{burst}}" hint-placeholder-val="{{false}}">
+        <div aria-hidden="true" style="position: absolute; left: 50%; top: 80px; width: 0; height: 0">
+          <sc-for list="{{pieces}}" as="p" hint-placeholder-count="14">
+            <div style="{{p.wrap}}"><div class="fly" style="{{p.dot}}"></div></div>
+          </sc-for>
+        </div>
+      </sc-if>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px">
+      <sc-for list="{{moods}}" as="m" hint-placeholder-count="5">
+        <button class="chip" onClick="{{m.pick}}" disabled="{{locked}}" aria-pressed="{{m.selected}}" aria-label="{{m.full}}" style="{{m.chipStyle}}">
+          <span style="font-size: 18px; font-weight: 800; line-height: 1">{{m.n}}</span>
+          <span style="font-size: 11px; font-weight: 700; white-space: nowrap">{{m.short}}</span>
+        </button>
+      </sc-for>
+    </div>
+
+    <sc-if value="{{isPick}}" hint-placeholder-val="{{true}}">
+      <button class="press" onClick="{{send}}" disabled="{{noSel}}" style="{{sendStyle}}">{{sendLabel}}</button>
+    </sc-if>
+    <sc-if value="{{isSending}}" hint-placeholder-val="{{false}}">
+      <div class="pop" style="display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 0">
+        <span class="dots" style="font-size: 20px; font-weight: 800">Sending your vote<span>.</span><span>.</span><span>.</span></span>
+        <span style="font-size: 14px; color: #4A4A4A">This takes a few seconds.</span>
+      </div>
+    </sc-if>
+    <sc-if value="{{isDone}}" hint-placeholder-val="{{false}}">
+      <div class="pop" style="{{doneStyle}}">
+        <span style="font-size: 20px; font-weight: 800; line-height: 1.15">{{doneTitle}}</span>
+        <span style="font-size: 14px; font-weight: 500; line-height: 1.4">You voted {{chosenLabel}}. Your vote is in. Nobody can tell it was yours, not even us.</span>
+      </div>
+    </sc-if>
+  </div>
+
+  <div style="background: #FFFFFF; border: 3px solid #111; border-radius: 24px; box-shadow: 6px 6px 0 #111; padding: 18px 16px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <span style="font-weight: 800; font-size: 22px; letter-spacing: -0.02em">The team vibe</span>
+      <span style="display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700">
+        <svg class="drift" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10.4" fill="{{avgFace.fill}}"></circle>
+          <path d="{{avgFace.eyes}}"></path><path d="{{avgFace.mouth}}"></path>
+        </svg>
+        avg {{avg}}
+      </span>
+    </div>
+    <sc-for list="{{moods}}" as="m" hint-placeholder-count="5">
+      <div style="display: grid; grid-template-columns: 64px minmax(0, 1fr) 30px; gap: 8px; align-items: center">
+        <span style="font-size: 13px; font-weight: 700; white-space: nowrap">{{m.full}}</span>
+        <div style="height: 24px; background: #F3EFE6; border: 2.5px solid #111; border-radius: 12px; overflow: hidden">
+          <div class="fill" style="{{m.barStyle}}"></div>
+        </div>
+        <span style="position: relative; font-size: 15px; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums">
+          {{m.count}}
+          <sc-if value="{{m.bumped}}" hint-placeholder-val="{{false}}">
+            <span class="{{bumpCls}}" style="position: absolute; right: 0; top: -14px; font-size: 12px; font-weight: 800; background: #111; color: #FFF; border-radius: 999px; padding: 1px 6px">+1</span>
+          </sc-if>
+        </span>
+      </div>
+    </sc-for>
+    <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap">
+      <button onClick="{{check}}" style="background: none; border: none; padding: 8px 0; font: inherit; font-size: 14px; font-weight: 700; color: #111; text-decoration: underline; text-decoration-thickness: 2px; cursor: pointer">{{checkLabel}}</button>
+      <button onClick="{{toggleWhy}}" aria-expanded="{{why}}" style="background: none; border: none; padding: 8px 0; font: inherit; font-size: 14px; color: #4A4A4A; text-decoration: underline; cursor: pointer">What's this?</button>
+    </div>
+    <sc-if value="{{auditDone}}" hint-placeholder-val="{{false}}">
+      <span class="pop" style="align-self: flex-start; font-size: 14px; font-weight: 800; background: #B8F5C8; border: 2.5px solid #111; border-radius: 999px; padding: 6px 12px; transform: rotate(-2deg)">All {{total}} votes are genuine</span>
+    </sc-if>
+    <sc-if value="{{why}}" hint-placeholder-val="{{false}}">
+      <p class="pop" style="margin: 0; font-size: 14px; line-height: 1.45; background: #FFF6DA; border: 2px dashed #111; border-radius: 14px; padding: 10px 12px">Votes are stored in a database that whoever runs this app could edit. Every vote comes with a receipt that can't be faked. Checking makes your own browser match each vote to its receipt and count them again. If anyone changed, added or removed a vote, it shows here.</p>
+    </sc-if>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{onPetition}}" hint-placeholder-val="{{false}}">
+  <div class="pop" style="background: #FFFFFF; border: 3px solid #111; border-radius: 24px; box-shadow: 6px 6px 0 #111; padding: 20px 16px; display: flex; flex-direction: column; gap: 14px">
+    <span style="align-self: flex-start; font-size: 12px; font-weight: 800; background: #4CC3F0; border: 2px solid #111; border-radius: 999px; padding: 4px 10px; transform: rotate(-3deg)">Petition</span>
+    <h1 style="margin: 0; font-weight: 800; font-size: 28px; line-height: 1.05; letter-spacing: -0.02em">[Sample petition title]</h1>
+    <div style="height: 28px; background: #F3EFE6; border: 2.5px solid #111; border-radius: 14px; overflow: hidden">
+      <div class="fill" style="{{petBar}}"></div>
+    </div>
+    <span style="font-size: 16px; font-weight: 700">{{signed}} of 12 members signed</span>
+    <sc-if value="{{canSign}}" hint-placeholder-val="{{true}}">
+      <button class="press" onClick="{{sign}}" style="min-height: 56px; border: 3px solid #111; border-radius: 16px; background: #FF6FB0; box-shadow: 4px 4px 0 #111; color: #111; font: inherit; font-size: 18px; font-weight: 800; cursor: pointer">Sign it anonymously</button>
+    </sc-if>
+    <sc-if value="{{petSending}}" hint-placeholder-val="{{false}}">
+      <span class="dots" style="font-size: 18px; font-weight: 800">Sending your signature<span>.</span><span>.</span><span>.</span></span>
+    </sc-if>
+    <sc-if value="{{hasSigned}}" hint-placeholder-val="{{false}}">
+      <span class="pop" style="font-size: 15px; font-weight: 700; background: #B8F5C8; border: 2.5px solid #111; border-radius: 14px; padding: 10px 12px">Signed! Nobody can tell it was you, not even us.</span>
+    </sc-if>
+  </div>
+  </sc-if>
+
+  <div style="display: flex; flex-direction: column; gap: 6px; border: 2px dashed #111; border-radius: 14px; padding: 12px; background: rgba(255,255,255,.55)">
+    <span style="font-size: 12px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase">Mock-up only</span>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap">
+      <button class="press" onClick="{{colleague}}" style="min-height: 44px; padding: 0 14px; border: 2.5px solid #111; border-radius: 12px; background: #FFFFFF; box-shadow: 3px 3px 0 #111; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">A colleague votes</button>
+      <button class="press" onClick="{{reset}}" style="min-height: 44px; padding: 0 14px; border: 2.5px solid #111; border-radius: 12px; background: #FFFFFF; box-shadow: 3px 3px 0 #111; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Start over</button>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"motion":{"editor":"boolean","default":true,"section":"Prototype"},"moodBackground":{"editor":"boolean","default":true,"section":"Prototype"},"$preview":{"width":390,"height":1360}}'>
+const EYES = 'M8.6 9.2 v1.2 M15.4 9.2 v1.2';
+const MOODS = [
+  { short: 'Rough', word: 'Rough day', fill: '#8A8AFF', tint: '#CFD0FF', eyes: 'M7.4 8.6 L9.8 9.6 M16.6 8.6 L14.2 9.6 M8.6 10.8 v.6 M15.4 10.8 v.6', mouth: 'M8.4 17 Q12 13.6 15.6 17', title: 'Rough days happen. Thanks for being honest.' },
+  { short: 'Meh', word: 'Meh', fill: '#4CC3F0', tint: '#C4EEFB', eyes: 'M7.6 10 h2 M14.4 10 h2', mouth: 'M8.8 16 Q12 15 15.2 16.4', title: 'Noted. Meh is valid.' },
+  { short: 'Okay', word: 'Okay', fill: '#FFD84D', tint: '#FFF0A8', eyes: EYES, mouth: 'M8.8 15.4 Q12 15.4 15.2 15.4', title: 'Okay is a solid day.' },
+  { short: 'Good', word: 'Good!', fill: '#FFA552', tint: '#FFD9B0', eyes: EYES, mouth: 'M8.4 14.4 Q12 17.6 15.6 14.4', title: 'Nice! Glad it is a good one.' },
+  { short: 'Great', word: 'Great!!', fill: '#FF6FB0', tint: '#FFC9E1', eyes: 'M7.4 10 Q8.6 8.2 9.8 10 M14.2 10 Q15.4 8.2 16.6 10', mouth: 'M7.8 13.6 Q12 19.4 16.2 13.6 Z', title: 'Love that. Great days all round!' },
+];
+const NEUTRAL = { fill: '#FFFFFF', word: 'Pick one', eyes: EYES, mouth: 'M9.4 15.6 Q12 15.6 14.6 15.6' };
+const START = [1, 2, 4, 3, 1];
+const WEIGHTS = [1, 2, 3, 4, 2];
+const COLORS = ['#FF6FB0', '#FFD84D', '#4CC3F0', '#FFA552', '#8A8AFF', '#111111', '#B8F5C8'];
+const PIECES = Array.from({ length: 14 }, (_, i) => {
+  const ang = i * (360 / 14) + (i % 2 ? 8 : -8);
+  const size = 8 + (i % 3) * 3;
+  const round = i % 3 === 0 ? '50%' : i % 3 === 1 ? '2px' : '50% 0';
+  return {
+    wrap: `position:absolute;left:0;top:0;transform:rotate(${ang}deg)`,
+    dot: `position:absolute;left:${-size / 2}px;top:${-size / 2}px;width:${size}px;height:${size}px;border:2px solid #111;border-radius:${round};background:${COLORS[i % COLORS.length]};animation-delay:${(i % 4) * 0.03}s`,
+  };
+});
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = this.fresh();
+    this.timers = [];
+  }
+  fresh() { return { counts: START.slice(), sel: null, flip: false, phase: 'pick', tab: 'mood', why: false, audit: 'idle', signed: 7, petPhase: 'idle', bump: null, bumpFlip: false }; }
+  componentWillUnmount() { this.timers.forEach(clearTimeout); }
+  later(fn, ms) { this.timers.push(setTimeout(fn, ms)); }
+
+  choose(i) { if (this.state.phase === 'pick') this.setState({ sel: i, flip: !this.state.flip }); }
+  send() {
+    const i = this.state.sel;
+    if (i == null || this.state.phase !== 'pick') return;
+    this.setState({ phase: 'sending', audit: 'idle' });
+    this.later(() => {
+      const counts = this.state.counts.slice();
+      counts[i] += 1;
+      this.setState({ phase: 'done', counts, bump: i, bumpFlip: !this.state.bumpFlip });
+      this.later(() => this.setState({ bump: null }), 1000);
+    }, 1800);
+  }
+  colleague() {
+    const sum = WEIGHTS.reduce((a, b) => a + b, 0);
+    let r = Math.random() * sum, i = 0;
+    while (r >= WEIGHTS[i]) { r -= WEIGHTS[i]; i++; }
+    const counts = this.state.counts.slice();
+    counts[i] += 1;
+    const signed = this.state.signed < 12 && Math.random() < 0.4 ? this.state.signed + 1 : this.state.signed;
+    this.setState({ counts, signed, audit: 'idle', bump: i, bumpFlip: !this.state.bumpFlip });
+    this.later(() => this.setState({ bump: null }), 1000);
+  }
+  check() {
+    if (this.state.audit === 'running') return;
+    this.setState({ audit: 'running' });
+    this.later(() => this.setState({ audit: 'done' }), 1200);
+  }
+  sign() {
+    this.setState({ petPhase: 'sending' });
+    this.later(() => this.setState({ petPhase: 'done', signed: Math.min(12, this.state.signed + 1) }), 1400);
+  }
+
+  renderVals() {
+    const s = this.state;
+    const motion = this.props.motion ?? true;
+    const moodBg = this.props.moodBackground ?? true;
+    const counts = s.counts;
+    const total = counts.reduce((a, b) => a + b, 0);
+    const max = Math.max(1, ...counts);
+    const avgNum = total ? counts.reduce((a, c, i) => a + c * (i + 1), 0) / total : 3;
+    const avgFace = MOODS[Math.min(4, Math.max(0, Math.round(avgNum) - 1))];
+    const face = s.sel == null ? NEUTRAL : MOODS[s.sel];
+    const moods = MOODS.map((m, i) => {
+      const selected = s.sel === i;
+      const faded = s.phase !== 'pick' && !selected;
+      return {
+        ...m,
+        n: i + 1,
+        full: `${i + 1} · ${m.short}`,
+        selected,
+        count: counts[i],
+        bumped: s.bump === i,
+        chipStyle: `display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:62px;padding:6px 2px;border:2.5px solid #111;border-radius:14px;font:inherit;color:${selected ? '#FFFFFF' : '#111111'};background:${selected ? '#111111' : m.fill};box-shadow:${selected ? `3px 3px 0 ${m.fill}` : '3px 3px 0 #111'};opacity:${faded ? 0.35 : 1};cursor:${s.phase === 'pick' ? 'pointer' : 'default'}`,
+        barStyle: `height:100%;border-right:${counts[i] ? '2.5px solid #111' : 'none'};box-sizing:border-box;background:${m.fill};width:${(counts[i] / max) * 100}%`,
+        pick: () => this.choose(i),
+      };
+    });
+    const tabs = [
+      { id: 'mood', label: 'Vibe check', dot: s.phase === 'pick' },
+      { id: 'petition', label: 'Petitions', dot: s.petPhase !== 'done' },
+    ].map((t) => {
+      const sel = s.tab === t.id;
+      return {
+        ...t,
+        selected: sel,
+        pick: () => this.setState({ tab: t.id }),
+        style: `flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:2.5px solid #111;border-radius:14px;font:inherit;font-size:16px;font-weight:800;cursor:pointer;color:${sel ? '#FFFFFF' : '#111111'};background:${sel ? '#111111' : '#FFFFFF'};box-shadow:3px 3px 0 #111`,
+      };
+    });
+    const chosen = s.sel == null ? null : MOODS[s.sel];
+    const noSel = s.sel == null;
+    return {
+      rootCls: motion ? '' : 'still',
+      bg: moodBg && chosen ? chosen.tint : '#FFF1D0',
+      tabs,
+      onMood: s.tab === 'mood',
+      onPetition: s.tab === 'petition',
+      moods,
+      face,
+      faceCls: s.phase === 'sending' ? 'wiggle' : s.sel == null ? 'drift' : s.flip ? 'boingA' : 'boingB',
+      burst: s.phase === 'done' && s.sel >= 3,
+      pieces: PIECES,
+      locked: s.phase !== 'pick',
+      noSel,
+      sendLabel: noSel ? 'Pick a face first' : 'Send it anonymously',
+      sendStyle: `min-height:58px;border:3px solid #111;border-radius:16px;font:inherit;font-size:19px;font-weight:800;cursor:${noSel ? 'default' : 'pointer'};color:${noSel ? '#6B6B6B' : '#FFFFFF'};background:${noSel ? '#EDEAE2' : '#111111'};box-shadow:${noSel ? 'none' : `5px 5px 0 ${chosen.fill}`}`,
+      isPick: s.phase === 'pick',
+      isSending: s.phase === 'sending',
+      isDone: s.phase === 'done',
+      doneTitle: chosen ? chosen.title : '',
+      doneStyle: `display:flex;flex-direction:column;gap:6px;background:${chosen ? chosen.tint : '#FFF'};border:2.5px solid #111;border-radius:16px;padding:14px`,
+      chosenLabel: chosen ? `${s.sel + 1} · ${chosen.short}` : '',
+      total,
+      avg: total ? avgNum.toFixed(1) : '–',
+      avgFace,
+      bumpCls: s.bumpFlip ? 'plusA' : 'plusB',
+      checkLabel: s.audit === 'running' ? `Checking ${total} of ${total}…` : 'Check the count',
+      check: () => this.check(),
+      auditDone: s.audit === 'done',
+      why: s.why,
+      toggleWhy: () => this.setState({ why: !s.why }),
+      signed: s.signed,
+      petBar: `height:100%;box-sizing:border-box;border-right:2.5px solid #111;background:#FF6FB0;width:${(s.signed / 12) * 100}%`,
+      canSign: s.petPhase === 'idle',
+      petSending: s.petPhase === 'sending',
+      hasSigned: s.petPhase === 'done',
+      sign: () => this.sign(),
+      send: () => this.send(),
+      colleague: () => this.colleague(),
+      reset: () => { this.timers.forEach(clearTimeout); this.setState(this.fresh()); },
+    };
+  }
+}
+</script>
+</body>
+</html>
