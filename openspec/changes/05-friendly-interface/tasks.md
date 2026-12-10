@@ -1,9 +1,9 @@
 ## 1. Pure helpers and wording
 
-- [ ] 1.1 Add `moodLabel(option)`, `moodTheme(option)` and `nearestMood(average)` to `lib/polls.ts`. Verify with vitest that options 1 to 5 give "1 · Rough", "2 · Meh", "3 · Okay", "4 · Good", "5 · Great"; that `moodTheme` gives each option its word, colour, tint and confirmation line, with `celebrate` true only for 4 and 5; and that `nearestMood(3.67)` is 4 and `nearestMood(null)` is null.
-- [ ] 1.2 Add `pollTabs(polls)` and `tabHasUnvoted(polls, hasVoted)` to `lib/polls.ts`. Verify with vitest: a mood check, a petition and a general poll give the tabs "Vibe check", "Petitions", "Polls" in that order; no general polls gives no "Polls" tab; petitions are newest first; a tab whose polls are all voted on has no dot and one with an unvoted poll has one.
-- [ ] 1.3 Rewrite `VOTE_ERROR_MESSAGES` in `lib/vote.ts` in plain words as the `plain-language` spec says, and add a vitest guard that no on-screen message table except `AUDIT_REASON_TEXT` contains proof, identity, commitment, nullifier, Merkle, root, scope, zero-knowledge or proving files (case-insensitive). Verify the guard fails on the old table and passes on the new one.
-- [ ] 1.4 Add `auditSummary(result, shown)` to `lib/audit.ts`. Verify with vitest: all genuine gives "All 12 votes are genuine"; 2 invalid of 12 gives "10 of 12 votes are genuine, 2 are not"; no votes gives "No votes to check yet."; a recount that differs from the tally on screen adds the sentence that the results on screen include votes that are not genuine.
+- [x] 1.1 Add `moodLabel(option)`, `moodTheme(option)` and `nearestMood(average)` to `lib/polls.ts`. Verify with vitest that options 1 to 5 give "1 · Rough", "2 · Meh", "3 · Okay", "4 · Good", "5 · Great"; that `moodTheme` gives each option its word, colour, tint and confirmation line, with `celebrate` true only for 4 and 5; and that `nearestMood(3.67)` is 4 and `nearestMood(null)` is null.
+- [x] 1.2 Add `pollTabs(polls)` and `tabHasUnvoted(polls, hasVoted)` to `lib/polls.ts`. Verify with vitest: a mood check, a petition and a general poll give the tabs "Vibe check", "Petitions", "Polls" in that order; no general polls gives no "Polls" tab; petitions are newest first; a tab whose polls are all voted on has no dot and one with an unvoted poll has one.
+- [x] 1.3 Rewrite `VOTE_ERROR_MESSAGES` in `lib/vote.ts` in plain words as the `plain-language` spec says, and add a vitest guard that no on-screen message table except `AUDIT_REASON_TEXT` contains proof, identity, commitment, nullifier, Merkle, root, scope, zero-knowledge or proving files (case-insensitive). Verify the guard fails on the old table and passes on the new one.
+- [x] 1.4 Add `auditSummary(result, shown)` to `lib/audit.ts`. Verify with vitest: all genuine gives "All 12 votes are genuine"; 2 invalid of 12 gives "10 of 12 votes are genuine, 2 are not"; no votes gives "No votes to check yet."; a recount that differs from the tally on screen adds the sentence that the results on screen include votes that are not genuine.
 
 ## 2. Plain text on every screen
 
@@ -20,7 +20,7 @@
 
 ## 5. Check the count
 
-- [ ] 5.1 Restyle `VerifyPanel`: a link-style "Check the count" button under the results, "Checking N of M…" while running, the `auditSummary` line first, the recount table and invalid list inside a closed `<details>` labelled "Show details", and the plain error messages. Verify by hand on a poll with seeded votes: the summary reads "All N votes are genuine" and the details open on demand.
+- [x] 5.1 Restyle `VerifyPanel`: a link-style "Check the count" button under the results, "Checking N of M…" while running, the `auditSummary` line first, the recount table and invalid list inside a closed `<details>` labelled "Show details", and the plain error messages. Verify by hand on a poll with seeded votes: the summary reads "All N votes are genuine" and the details open on demand.
 - [ ] 5.2 Add the "What's this?" toggle next to "Check the count", with the explanation from the `vote-audit` spec, `aria-expanded` set, opening and closing in place. Verify by hand on a phone-sized viewport in DevTools that it opens under the link and closes on a second press.
 - [ ] 5.3 Verify the altered vote end to end: change the `message` of one vote in the Supabase table editor, press "Check the count", and see "N-1 of N votes are genuine, 1 is not" with the mismatch sentence; "Show details" lists the vote with its reason. Restore the value afterwards and see "All N votes are genuine" again.
 

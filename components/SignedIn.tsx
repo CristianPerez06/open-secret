@@ -2,7 +2,6 @@
 
 import type { Session } from "@supabase/supabase-js"
 import { domainOf } from "@/lib/company"
-import { membersNeeded } from "@/lib/membership"
 import { useMembers } from "@/lib/useMembers"
 import { useMembership } from "@/lib/useMembership"
 import { signOut } from "@/lib/useSession"
@@ -14,7 +13,6 @@ export function SignedIn({ session }: { session: Session }) {
   const { members, reload } = useMembers(userId)
   const { view, retry } = useMembership(userId, reload)
   const count = members?.length ?? null
-  const needed = count === null ? 0 : membersNeeded(count)
 
   return (
     <>
@@ -25,13 +23,8 @@ export function SignedIn({ session }: { session: Session }) {
             {count === null ? "Loading members…" : `${count} ${count === 1 ? "member" : "members"}`}
           </div>
         </div>
-        <button onClick={() => void signOut()}>Sign out</button>
+        <button className="ghost" onClick={() => void signOut()}>Sign out</button>
       </header>
-      {needed > 0 && (
-        <p className="notice">
-          {needed} more {needed === 1 ? "member is" : "members are"} needed before voting opens.
-        </p>
-      )}
       <MembershipPanel view={view} retry={() => void retry()} userId={userId} memberCount={count ?? 0} />
     </>
   )

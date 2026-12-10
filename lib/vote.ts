@@ -61,16 +61,4 @@ export async function castVote(identity: Identity, userId: string, poll: PollRow
   return { ok: false, error: result.error }
 }
 
-export const VOTE_ERROR_MESSAGES: Record<VoteError | "network_error", string> = {
-  invalid_request: "The vote was malformed.",
-  poll_not_found: "This poll no longer exists.",
-  poll_closed: "This mood check is closed. Reload for today's.",
-  scope_mismatch: "The proof was made for another poll.",
-  invalid_option: "That option does not exist.",
-  group_too_small: "Voting opens at five members.",
-  root_mismatch: "The member list changed while voting. Try again.",
-  invalid_proof: "The proof did not verify.",
-  already_voted: "You had already voted on this poll.",
-  server_error: "Something went wrong on the server. Try again.",
-  network_error: "Couldn't reach the server. Try again.",
-}
+export { APP_TEXT, VOTE_ERROR_MESSAGES } from "./messages"

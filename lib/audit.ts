@@ -83,3 +83,14 @@ export async function auditPoll({ poll, roots, votes, verify, onProgress }: {
     stored: tally(sorted.map((v) => v.message), optionCount),
   }
 }
+
+/** The plain one-line result of a count check. `shown` is the total on the card. */
+export function auditSummary(result: AuditResult, shown: number): string {
+  const { total, valid, invalid, recount, stored } = result
+  if (total === 0) return "No votes to check yet."
+  const head = invalid.length === 0
+    ? `All ${total} ${total === 1 ? "vote is" : "votes are"} genuine`
+    : `${valid} of ${total} votes are genuine, ${invalid.length} ${invalid.length === 1 ? "is" : "are"} not`
+  const differs = recount.total !== shown || recount.counts.some((c, i) => c !== stored.counts[i])
+  return differs ? `${head}. The results on screen include votes that are not genuine.` : head
+}

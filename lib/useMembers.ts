@@ -32,9 +32,12 @@ export function useMembers(userId: string) {
       })
       .subscribe()
     const onFocus = () => void reload()
+    const onVisible = () => { if (document.visibilityState === "visible") void reload() }
     window.addEventListener("focus", onFocus)
+    document.addEventListener("visibilitychange", onVisible)
     return () => {
       window.removeEventListener("focus", onFocus)
+      document.removeEventListener("visibilitychange", onVisible)
       void supabase.removeChannel(channel)
     }
   }, [userId, reload])

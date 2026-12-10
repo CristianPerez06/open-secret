@@ -1,35 +1,39 @@
 "use client"
 
+import { useEffect } from "react"
+import { APP_TEXT } from "@/lib/messages"
+import { MIN_GROUP_SIZE } from "@/lib/protocol"
 import type { MembershipView } from "@/lib/useMembership"
 import { PollList } from "./PollList"
+import { WaitingPanel } from "./WaitingPanel"
 
 export function MembershipPanel({ view, retry, userId, memberCount }: {
   view: MembershipView; retry: () => void; userId: string; memberCount: number
 }) {
+  useEffect(() => {
+    if (view.phase === "error") console.error(view.message)
+  }, [view])
+  const waiting = memberCount < MIN_GROUP_SIZE
   switch (view.phase) {
     case "checking":
     case "joining":
-      return <section className="card muted">Setting up your anonymous identity…</section>
+      return <section className="card muted">{APP_TEXT.settingUp}</section>
     case "error":
       return (
         <section className="card">
-          <p className="error">We couldn&apos;t set up your anonymous identity: {view.message}</p>
+          <p className="error">{APP_TEXT.setupFailed}</p>
           <button onClick={retry}>Try again</button>
         </section>
       )
     case "joined_elsewhere":
       return (
         <>
-          <section className="card">
-            <p>
-              Your account joined from another browser. Voting is tied to that browser, so here you can see the
-              polls and their results, but you can&apos;t vote.
-            </p>
-          </section>
-          <PollList userId={userId} identity={null} memberCount={memberCount} />
+          <p className="notice">{APP_TEXT.joinedElsewhere}</p>
+          {waiting ? <WaitingPanel memberCount={memberCount} /> : <PollList userId={userId} identity={null} memberCount={memberCount} />}
         </>
       )
     case "joined":
-      return <PollList userId={userId} identity={view.identity} memberCount={memberCount} />
+      return waiting ? <WaitingPanel memberCount={memberCount} />
+        : <PollList userId={userId} identity={view.identity} memberCount={memberCount} />
   }
 }
