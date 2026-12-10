@@ -43,3 +43,6 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 .result-count { text-align: right; font-variant-numeric: tabular-nums; }
 .bar-track { background: #eef0f6; border-radius: 6px; height: 12px; overflow: hidden; }
 .bar-fill { background: var(--accent); height: 100%; border-radius: 6px; transition: width 0.4s ease; }
+
+.verify { margin-top: 0.75rem; }
+.verify-result ul { margin: 0.25rem 0; padding-left: 1.2rem; }
