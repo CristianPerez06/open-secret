@@ -6,6 +6,8 @@ import { MIN_GROUP_SIZE } from "@/lib/protocol"
 import type { PollRow } from "@/lib/polls"
 import { castVote, loadVote, VOTE_ERROR_MESSAGES, type VoteRecord } from "@/lib/vote"
 import { Results } from "./Results"
+import { Verify } from "./Verify"
+import { tally } from "@/lib/results"
 
 const FIRST_PROOF_KEY = "opensecret:proved-once"
 
@@ -63,6 +65,7 @@ export function PollCard({ poll, userId, identity, memberCount, messages, onVote
       {identity && !record && tooSmall && <p className="small">Voting opens at {MIN_GROUP_SIZE} members.</p>}
       {error && <p className="error">{error}</p>}
       <Results poll={poll} messages={messages} memberCount={memberCount} />
+      <Verify poll={poll} shownTotal={tally(messages, poll.options.length).total} />
     </section>
   )
 }
