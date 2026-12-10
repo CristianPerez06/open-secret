@@ -8,8 +8,9 @@ export type VoteRow = { id: number; poll_id: string; message: number }
 
 /**
  * The stored votes of the polls on screen, keyed by vote id, so a row that arrives both in a fetch
- * and as an event counts once. Live through Realtime (INSERT and UPDATE); fetched again on focus,
- * on demand, and every RESULTS_POLL_MS when that is set.
+ * and as an event counts once. Live through Realtime (INSERT and UPDATE); fetched again when the
+ * page regains focus or becomes visible (a phone returning to the app fires only the latter), on
+ * demand, and every RESULTS_POLL_MS when that is set.
  */
 export function useVotes(userId: string, pollIds: string[]) {
   const [votes, setVotes] = useState<Map<number, VoteRow>>(new Map())
@@ -35,10 +36,13 @@ export function useVotes(userId: string, pollIds: string[]) {
       .on("postgres_changes", { event: "UPDATE", schema: "public", table: "votes" }, (p) => put(p.new as VoteRow))
       .subscribe()
     const onFocus = () => void reload()
+    const onVisible = () => { if (document.visibilityState === "visible") void reload() }
     window.addEventListener("focus", onFocus)
+    document.addEventListener("visibilitychange", onVisible)
     const timer = RESULTS_POLL_MS ? setInterval(() => void reload(), RESULTS_POLL_MS) : null
     return () => {
       window.removeEventListener("focus", onFocus)
+      document.removeEventListener("visibilitychange", onVisible)
       if (timer) clearInterval(timer)
       void supabase.removeChannel(channel)
     }

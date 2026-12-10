@@ -44,7 +44,7 @@ Listening to `UPDATE` is deliberate: the results always show what is stored, so 
 Bars are plain CSS: the width of each is its count over the highest count.
 
 ### When Realtime does not deliver
-The app fetches the votes again after its own vote is accepted and when the window regains focus. A constant, `RESULTS_POLL_MS`, is null by default; set to 3000 it makes the app fetch the votes every 3 seconds. That is the switch to flip on the day if Realtime fails.
+The app fetches the votes again after its own vote is accepted and when the window regains focus or the page becomes visible again (a phone returning to the app fires only the latter). A constant, `RESULTS_POLL_MS`, is null by default; set to 3000 it makes the app fetch the votes every 3 seconds. That is the switch to flip on the day if Realtime fails.
 
 ## Risks / Trade-offs
 
